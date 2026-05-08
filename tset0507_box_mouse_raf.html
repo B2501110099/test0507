@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Color</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+
+    background:#f4f1e8;
+
+}
+
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+
+    background:url('paper-texture.jpg');
+    background-size:cover;
+
+    opacity:0.25;
+
+    mix-blend-mode:multiply;
+
+    pointer-events:none;
+}
+
+    .water{
+        position:absolute;
+        border-radius:50%;
+        pointer-events:none;
+
+        filter: blur(40px);
+        mix-blend-mode: multiply;
+        opacity:0.6;
+    }
+</style>
+</head>
+
+<body>
+
+<script>
+
+let rotate = 0;
+
+document.addEventListener('mousemove', function(e){
+
+    for(let i = 0; i < 2; i++){
+
+        const water = document.createElement('div');
+        water.classList.add('water');
+
+        let size = Math.random()*250 + 150;
+
+        water.style.width = size + 'px';
+        water.style.height = size + 'px';
+
+        let baseR = 234;
+        let baseG = 123;
+        let baseB = 123;
+
+        let r = baseR + Math.random()*20 - 10;
+        let g = baseG + Math.random()*20 - 10;
+        let b = baseB + Math.random()*20 - 10;
+
+        water.style.background = `
+        radial-gradient(circle,
+            rgba(${r},${g},${b},0.6) 0%,
+            rgba(${r},${g},${b},0.4) 40%,
+            rgba(${r},${g},${b},0.2) 65%,
+            rgba(${r},${g},${b},0) 80%)
+        `;
+
+        water.style.left =
+        (e.clientX - size/2 + (Math.random()*40 - 20)) + 'px';
+
+        water.style.top =
+        (e.clientY - size/2 + (Math.random()*40 - 20)) + 'px';
+
+        document.body.appendChild(water);
+
+        water.style.transition = '0.1s';
+
+        setTimeout(()=>{
+    water.style.transition = '2s';
+    water.style.opacity = 0;
+    water.style.filter = 'blur(40px) saturate(0.3)';
+},50);
+
+        setTimeout(()=>{
+            water.remove();
+        },2000);
+
+    }
+
+});
+
+function animate(){
+
+    requestAnimationFrame(animate);
+
+    rotate += 0.1;
+
+    let waters = document.querySelectorAll('.water');
+
+    waters.forEach(function(w){
+
+        w.style.transform =
+        `rotate(${rotate}deg) scale(1.05)`;
+
+    });
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
